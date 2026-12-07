@@ -48,7 +48,7 @@ public class BusinessSettings extends SyncableEntity {
 
     /** Path under /static, or an external URL. */
     @Column(length = 255)
-    private String logoUrl = "/images/backtrack-logo.png";
+    private String logoUrl = "/images/Dynamic Blue Slash B Logo.png";
 
     @Column(length = 255)
     private String receiptFooter = "Thank you for your business!";

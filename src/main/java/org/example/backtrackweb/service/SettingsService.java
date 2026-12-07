@@ -2,6 +2,7 @@ package org.example.backtrackweb.service;
 
 import org.example.backtrackweb.entity.BusinessSettings;
 import org.example.backtrackweb.repository.BusinessSettingsRepository;
+import org.example.backtrackweb.sync.service.ChangeFeedService;
 import org.example.backtrackweb.tenant.TenantContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,9 +17,11 @@ import java.util.Objects;
 public class SettingsService {
 
     private final BusinessSettingsRepository repository;
+    private final ChangeFeedService changeFeedService;
 
-    public SettingsService(BusinessSettingsRepository repository) {
+    public SettingsService(BusinessSettingsRepository repository, ChangeFeedService changeFeedService) {
         this.repository = repository;
+        this.changeFeedService = changeFeedService;
     }
 
     @Transactional
@@ -36,10 +39,24 @@ public class SettingsService {
         current.setContactNumber(form.getContactNumber());
         current.setEmail(form.getEmail());
         current.setCurrency(trimOrDefault(form.getCurrency(), "PHP"));
-        current.setLogoUrl(trimOrDefault(form.getLogoUrl(), "/images/backtrack-logo.png"));
+        current.setLogoUrl(trimOrDefault(form.getLogoUrl(), "/images/Dynamic Blue Slash B Logo.png"));
         current.setReceiptFooter(form.getReceiptFooter());
         current.setDefaultMinStockLevel(Math.max(0, form.getDefaultMinStockLevel()));
-        return repository.save(current);
+        BusinessSettings saved = repository.save(current);
+        publish(saved);
+        return saved;
+    }
+
+    /**
+     * Records the settings change for every device of this business.
+     *
+     * <p>The entry is remembered here and described when the transaction
+     * flushes, so a device always receives the settings as they are after the
+     * save. Only a save publishes: creating the defaults the first time a
+     * business runs is not a change a device has to be told about.
+     */
+    private void publish(BusinessSettings settings) {
+        changeFeedService.record(ChangeFeedService.SETTINGS, settings.getUuid(), ChangeFeedService.UPSERT);
     }
 
     private String trimOrDefault(String value, String fallback) {
