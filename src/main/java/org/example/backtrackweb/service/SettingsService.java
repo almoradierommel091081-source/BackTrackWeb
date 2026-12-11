@@ -56,7 +56,8 @@ public class SettingsService {
      * business runs is not a change a device has to be told about.
      */
     private void publish(BusinessSettings settings) {
-        changeFeedService.record(ChangeFeedService.SETTINGS, settings.getUuid(), ChangeFeedService.UPSERT);
+        changeFeedService.record(TenantContext.require(), ChangeFeedService.SETTINGS,
+                settings.getUuid(), ChangeFeedService.UPSERT);
     }
 
     private String trimOrDefault(String value, String fallback) {
