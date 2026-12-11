@@ -39,7 +39,7 @@ public class SettingsService {
         current.setContactNumber(form.getContactNumber());
         current.setEmail(form.getEmail());
         current.setCurrency(trimOrDefault(form.getCurrency(), "PHP"));
-        current.setLogoUrl(trimOrDefault(form.getLogoUrl(), "/images/Dynamic Blue Slash B Logo.png"));
+        current.setLogoUrl(trimOrDefault(form.getLogoUrl(), "/images/logo-mark.png"));
         current.setReceiptFooter(form.getReceiptFooter());
         current.setDefaultMinStockLevel(Math.max(0, form.getDefaultMinStockLevel()));
         BusinessSettings saved = repository.save(current);

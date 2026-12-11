@@ -6,13 +6,13 @@
  * from the database always go straight to the server, so no business data is
  * ever written into a cache and the app is not offered as an offline app.
  */
-const CACHE_NAME = "backtrack-static-v5";
+const CACHE_NAME = "backtrack-static-v6";
 
 const STATIC_FILES = [
     "/css/style.css",
     "/css/login.css",
     "/js/app.js",
-    "/images/Dynamic Blue Slash B Logo.png",
+    "/images/logo-mark.png",
     "/icons/icon-192.png",
     "/icons/icon-512.png",
     "/icons/icon-maskable-512.png",
